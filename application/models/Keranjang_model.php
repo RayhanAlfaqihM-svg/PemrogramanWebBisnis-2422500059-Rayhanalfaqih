@@ -19,9 +19,9 @@ class Keranjang_model extends CI_Model
         return ($this->db->affected_rows() != 1) ? false : true;
     }
 
-    public function getKeranjangByIdAndPelanggan($id_keranjang, $id_pelanggan)
+    public function getKeranjangByIdAndPelanggan($keranjang_id, $id_pelanggan)
     {
-        $this->db->where('id_keranjang', $id_keranjang);
+        $this->db->where('keranjang_id', $keranjang_id);
         $this->db->where('id_pelanggan', $id_pelanggan);
         $query = $this->db->get($this->_table);
         return $query->row_array();
@@ -29,7 +29,7 @@ class Keranjang_model extends CI_Model
 
     public function get_by_id($id)
     {
-        $this->db->where('id_keranjang', $id);
+        $this->db->where('keranjang_id', $id);
         $query = $this->db->get($this->_table);
         return $query->row_array();
     }
@@ -43,14 +43,14 @@ class Keranjang_model extends CI_Model
 
     public function ubah($data, $id)
     {
-        $this->db->where('id_keranjang', $id);
+        $this->db->where('keranjang_id', $id);
         $this->db->update($this->_table, $data);
         return ($this->db->affected_rows() != 1) ? false : true;
     }
 
     public function hapus($id)
     {
-        $this->db->delete($this->_table, array('id_keranjang' => $id));
+        $this->db->delete($this->_table, array('keranjang_id' => $id));
         return ($this->db->affected_rows() != 1) ? false : true;
     }
 

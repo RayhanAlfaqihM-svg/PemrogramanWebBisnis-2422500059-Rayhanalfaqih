@@ -22,7 +22,7 @@ class Keranjang_controller extends CI_Controller
         $keranjang = $this->keranjang_model->get_by_pelanggan($id_pelanggan);
         if ($keranjang) {
             // jika ada keranjang, ambil data produk dari keranjang produk berdasarkan id_keranjang.
-            $keranjang_id = $keranjang[0]['id_keranjang'];
+            $keranjang_id = $keranjang[0]['keranjang_id'];
             $keranjang_produk = $this->keranjang_produk_model->get_by_keranjang($keranjang_id);
             // jika ada produk di keranjang, ambil data produk berdasarkan id_produk.
             $produk = [];
@@ -42,7 +42,7 @@ class Keranjang_controller extends CI_Controller
                 $total += $item['harga'] * $item['jumlah'];
             }
             $data['total'] = $total;
-            $data['keranjang_id'] = $keranjang[0]['id_keranjang'];
+            $data['keranjang_id'] = $keranjang[0]['keranjang_id'];
 
             $data['produk'] = $produk;
             $this->load->view('ecom/template/header');
@@ -104,7 +104,7 @@ class Keranjang_controller extends CI_Controller
             ]);
             $keranjang_id = $this->db->insert_id();
         } else {
-            $keranjang_id = $keranjang[0]['id_keranjang'];
+            $keranjang_id = $keranjang[0]['keranjang_id'];
         }
 
         $produk_di_keranjang = $this->keranjang_produk_model->get_by_produk_keranjang($keranjang_id, $id_produk);
