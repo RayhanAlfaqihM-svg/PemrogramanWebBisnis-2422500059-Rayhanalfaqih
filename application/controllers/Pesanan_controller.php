@@ -12,6 +12,7 @@ class Pesanan_controller extends CI_Controller
         $this->load->model('produk_gambar_model');
         $this->load->model('pesanan_model');
         $this->load->model('pesanan_produk_model');
+        $this->load->model('pengiriman_model');
         if (!$this->session->has_userdata('pelanggan_login')) {
             redirect('login');
             die;
@@ -48,6 +49,7 @@ class Pesanan_controller extends CI_Controller
             }
             $item['produk'] = $produk_data;
             $data['pesanan'][] = $item;
+            $item['pengiriman'] = $this->pengiriman_model->get_by_pesanan($item['id_pesanan']);
         }
         $this->load->view('ecom/template/header');
         $this->load->view('ecom/pesanan', $data);

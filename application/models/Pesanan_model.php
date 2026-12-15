@@ -21,9 +21,11 @@ class Pesanan_model extends CI_Model
     }
 
     // Mengambil semua pesanan berdasarkan id_pelanggan
+    // (diurutkan dari pesanan paling lama ke paling baru: #1, #2, ...)
     public function get_by_pelanggan($id_pelanggan)
     {
         $this->db->where('id_pelanggan', $id_pelanggan);
+        $this->db->order_by('id_pesanan', 'ASC');
         $query = $this->db->get($this->_table);
         return $query->result_array();
     }
@@ -36,5 +38,27 @@ class Pesanan_model extends CI_Model
             return $this->db->insert_id();
         }
         return false;
+    }
+
+    // Join pesanan + pelanggan untuk daftar pesanan admin
+    public function get_all_psnpel()
+    {
+        $this->db->select('pesanan.*, pelanggan.nama_pelanggan, pelanggan.email');
+        $this->db->from($this->_table);
+        $this->db->join('pelanggan', 'pelanggan.id_pelanggan=pesanan.id_pelanggan');
+        $this->db->order_by('pesanan.tanggal_pesanan', 'DESC');
+        return $this->db->get()->result_array();
+    }
+
+    // Laporan penjualan between dua tanggal
+    public function get_laporan_between($tgl_mulai, $tgl_akhir)
+    {
+        $this->db->select('pesanan.*, pelanggan.nama_pelanggan');
+        $this->db->from($this->_table);
+        $this->db->join('pelanggan', 'pelanggan.id_pelanggan=pesanan.id_pelanggan');
+        $this->db->where('pesanan.tanggal_pesanan >=', $tgl_mulai . ' 00:00:00');
+        $this->db->where('pesanan.tanggal_pesanan <=', $tgl_akhir . ' 23:59:59');
+        $this->db->order_by('pesanan.tanggal_pesanan', 'ASC');
+        return $this->db->get()->result_array();
     }
 }
